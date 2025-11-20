@@ -25,8 +25,11 @@ body
 .panel
 {
     width: 75vw;
-    height: 3vh;
+    height: 3.5vh;
     background-color: rgb(255, 153, 0);
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
 }
 
 

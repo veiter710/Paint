@@ -4,10 +4,58 @@ let clear = document.querySelector('.clear')
 let rainbow = document.querySelector('.rainbow')
 let rainbowMode = false
 
+let bigSize = document.querySelector('.big')
+let initialSize = 15
+const maxSize = 26
+
+let litSize = document.querySelector('.little')
+const minSize = 6
+
+let rubber = document.querySelector('.rubber')
+let rubberMode = false
+
+rubber.addEventListener('click', () => {
+    rubberMode = !rubberMode
+
+    console.log(`Ластик: ${rubberMode}`)
+})
+
+
+//Уменьшение Жирнистости
+litSize.addEventListener('click', () => {
+    if(initialSize >= minSize){
+        initialSize--;
+        
+    }
+    
+    while(initialSize === minSize){
+        alert('Вы дошли до минимума!')
+        initialSize = 7
+    }
+
+    console.log(initialSize)
+})
+
+//Увеличение Жирнистости
+bigSize.addEventListener('click', () => {
+    
+    if( initialSize < maxSize){
+        initialSize++;
+    }
+
+    while(initialSize === maxSize){
+        alert('Вы дошли до максимума!')
+        initialSize = 25
+    }
+
+    console.log(initialSize)
+})
+
+
 
 rainbow.addEventListener('click', () => {
     rainbowMode = !rainbowMode
-    console.log(rainbowMode)//проверка на true, false
+    console.log(`Радуга: ${rainbowMode}`)//проверка на true, false
 })
 
 
@@ -33,10 +81,13 @@ canvas.addEventListener('mousemove', (e) => {
     if (!Pressure)
         return
 
-    let pixel = document.createElement('div')
+    var pixel = document.createElement('div')
     pixel.style.position = 'absolute'
-    pixel.style.width = '7.5px'
-    pixel.style.height = '7.5px'
+    pixel.style.width = initialSize + 'px'
+    pixel.style.height = initialSize + 'px'
+
+    
+
     pixel.style.backgroundColor = 'red'
     pixel.style.top = e.clientY + 'px'
     pixel.style.left = e.clientX + 'px'
@@ -49,6 +100,14 @@ canvas.addEventListener('mousemove', (e) => {
         )`
     }
     
+    if (rubberMode){
+        pixel.style.backgroundColor = '#fff'
+        pixel.style.width = initialSize + 'px'
+        pixel.style.height = initialSize + 'px'
+    }
 
     canvas.appendChild(pixel)
 })
+
+
+
