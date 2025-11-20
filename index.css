@@ -1,0 +1,47 @@
+*
+{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body
+{
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    background-color: #313131;
+}
+
+.canvas
+{
+    width: 75vw;
+    height: 75vh;
+    background-color: #fff
+}
+
+.panel
+{
+    width: 75vw;
+    height: 3vh;
+    background-color: rgb(255, 153, 0);
+}
+
+
+button
+{   
+    padding-top: 1px;
+    width: 75px;
+    height: 21px;
+    border: 1.5px solid black ;
+    border-radius: 8%;
+}
+
+button:hover
+{
+    transition: all .5s ease;
+    background-color: chartreuse;
+    cursor: pointer;
+}
